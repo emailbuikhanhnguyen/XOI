@@ -123,6 +123,32 @@ button, input, select, textarea { font-family: inherit; color: inherit; }
 .field-check { flex-direction: row; align-items: center; gap: 8px; font-weight: 600; }
 .field-check input { width: 18px; height: 18px; accent-color: var(--chili); }
 
+.password-wrap { position: relative; display: flex; align-items: center; }
+.password-wrap input { padding-right: 42px; }
+.password-wrap input::-ms-reveal,
+.password-wrap input::-ms-clear { display: none; }
+.password-toggle {
+  position: absolute;
+  right: 6px;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color .15s ease, color .15s ease;
+}
+.password-toggle:hover { background: var(--surface-2); color: var(--green-dark); }
+.password-toggle:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+.password-toggle .icon-eye-off { display: none; }
+.password-toggle[aria-pressed="true"] .icon-eye { display: none; }
+.password-toggle[aria-pressed="true"] .icon-eye-off { display: block; }
+
 .error-text { color: var(--chili); font-size: 13px; font-weight: 600; margin: -4px 0 0; }
 
 .btn {

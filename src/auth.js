@@ -10,6 +10,23 @@ import { loadItemCatalog, loadLocationsDirectory, loadSettings, loadStaffDirecto
 import { updateNetworkBanner } from "./network.js";
 import { router } from "./router.js";
 
+function setPasswordVisible(visible) {
+  const input = $("#login-password");
+  const btn = $("#btn-toggle-password");
+  if (!input || !btn) return;
+  input.type = visible ? "text" : "password";
+  btn.setAttribute("aria-pressed", String(visible));
+  const label = visible ? "Ẩn mật khẩu" : "Hiện mật khẩu";
+  btn.setAttribute("aria-label", label);
+  btn.title = label;
+}
+
+$("#btn-toggle-password")?.addEventListener("click", () => {
+  const input = $("#login-password");
+  if (!input) return;
+  setPasswordVisible(input.type === "password");
+});
+
 $("#form-login").addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = $("#login-email").value.trim();
@@ -71,6 +88,7 @@ function showLogin() {
   $("#screen-login").hidden = false;
   $("#app").hidden = true;
   $("#form-login").reset();
+  setPasswordVisible(false);
   window.scrollTo(0, 0);
 }
 
