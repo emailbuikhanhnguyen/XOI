@@ -19,9 +19,10 @@ let settleDocsCache = {};
 export async function renderBaoCao() {
   mount("bao-cao");
   const fromEl = $("#report-from"), toEl = $("#report-to");
-  const wkStart = mondayOf(todayISO());
-  fromEl.value = wkStart;
-  toEl.value = addDays(wkStart, 5);
+  // Mặc định xem báo cáo của HÔM NAY (bấm "Tuần này"/"Tháng này"/"7 ngày" để mở rộng).
+  const today0 = todayISO();
+  fromEl.value = today0;
+  toEl.value = today0;
 
   settleFilter = "tatca";
   $$('[data-settle-filter]').forEach((chip) => {
