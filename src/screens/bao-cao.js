@@ -97,7 +97,7 @@ async function loadReport() {
   const chiKhac = tcScoped.filter((r) => r.loai === "chi").reduce((s, r) => s + (r.soTien || 0), 0);
 
   const chiPhiNLDungTinhLoiNhuan = prices ? giaVonNLPhanBo : chiPhiNL;
-  const loiNhuan = chiPhiNLDungTinhLoiNhuan === null ? null : doanhThu - chiPhiNLDungTinhLoiNhuan - luongThuong + thuKhac - chiKhac;
+  const loiNhuan = chiPhiNLDungTinhLoiNhuan === null ? null : doanhThu - chiPhiNLDungTinhLoiNhuan - luongThuong;
 
   sumEl.innerHTML = `
     <div class="stat-card gold"><div class="label">Doanh thu ước tính</div><div class="value">${fmt(doanhThu)}</div></div>
@@ -116,7 +116,7 @@ async function loadReport() {
       : `Giá vốn theo định mức ${fmt(prices.retail)}/viên.`;
     const note = loiNhuan === null
       ? " Chưa tính được lợi nhuận. Vào Quản lý → Sửa điểm để phân loại các điểm còn thiếu kênh bán."
-      : " Lợi nhuận = doanh thu − giá vốn − lương/thưởng + thu khác − chi khác.";
+      : " Lợi nhuận ước tính = doanh thu − giá vốn − lương/thưởng (không cộng thu khác, không trừ chi khác).";
     sumEl.insertAdjacentHTML("beforeend", `<p class="hint-text" style="grid-column:1/-1;">${rates}${note}</p>`);
   } else if (selectedIsPoint) {
     sumEl.insertAdjacentHTML("beforeend", `<p class="hint-text" style="grid-column:1/-1;">Chi phí nguyên liệu phát sinh chung ở bếp trung tâm nên không chia theo từng điểm bán — xem ở lựa chọn "Tất cả điểm" hoặc điểm bếp.</p>`);

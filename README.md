@@ -55,9 +55,9 @@ bán, và báo cáo doanh thu/lợi nhuận theo từng điểm lẫn toàn hệ
   hoặc để "Chung (toàn quán)". Chỉ chủ quán mới thêm/sửa/xoá được.
 - **Báo cáo**: lọc theo khoảng ngày + theo điểm bán (hoặc "Tất cả điểm"), có
   bảng so sánh từng điểm, bảng theo nhân viên, biểu đồ theo ngày, quyết toán
-  lương theo tuần, xuất CSV. Lợi nhuận ước tính đã cộng/trừ thêm **Thu khác /
-  Chi khác** lấy từ sổ Thu & chi trong cùng khoảng ngày (và cùng điểm bán nếu
-  có lọc).
+  lương theo tuần, xuất CSV. Lợi nhuận ước tính = doanh thu − giá vốn − lương/thưởng
+  (**không** cộng Thu khác, **không** trừ Chi khác; hai khoản này chỉ hiển thị
+  riêng để tham khảo).
 
 ## Tính năng theo vai trò
 
