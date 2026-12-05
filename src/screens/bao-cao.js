@@ -126,7 +126,19 @@ async function loadReport() {
   renderByStaffTable(worked, !locFilter);
   renderDailyBarChart(worked, from, to);
   await renderMonthlyChart(locFilter, prices);
-  await renderSettlements(worked);
+  // Phiếu lương là theo CẢ TUẦN: luôn tải đủ Thứ 2 → Chủ nhật của mọi tuần
+  // giao với khoảng ngày đang lọc, không để lọc 1 ngày làm phiếu chỉ còn 1 ngày.
+  const weekFrom = mondayOf(from), weekTo = addDays(mondayOf(to), 6);
+  let weekEntries = worked;
+  if (weekFrom < from || weekTo > to) {
+    try {
+      const rows = await fetchEntriesByRange(weekFrom, weekTo);
+      weekEntries = rows.map(withPayroll).filter((r) => !r.offDay && (!locFilter || r.locationId === locFilter));
+    } catch (err) {
+      console.error(err);
+    }
+  }
+  await renderSettlements(weekEntries);
 }
 
 // Biểu đồ doanh thu + lợi nhuận ước tính theo tháng (6 tháng gần nhất), độc
